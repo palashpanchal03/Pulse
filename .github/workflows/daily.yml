@@ -1,0 +1,78 @@
+# Hosted AI Pulse: fetches the news every morning and publishes the app on GitHub Pages.
+# Runs at 08:47 IST, with a backup try at 09:37 IST that does nothing if the first one worked.
+# GitHub can start scheduled runs late when it is busy, so both are well before 10:00 IST.
+name: Daily AI Pulse
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # 03:17 UTC = 08:47 IST
+    - cron: "7 4 * * *"    # 04:07 UTC = 09:37 IST (backup)
+  workflow_dispatch: {}    # "Run workflow" button for a fetch on demand
+
+permissions:
+  contents: write          # to save the database back to the repo
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ai-pulse
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch today's news
+        env:
+          PULSE_FETCH_TIME: "08:45"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python collector.py
+          else
+            python collector.py --if-due
+          fi
+
+      - name: Build the static site
+        env:
+          PULSE_FETCH_TIME: "08:45"
+        run: python export_static.py --out site
+
+      - name: Save the database
+        run: |
+          python -c "import sqlite3; c=sqlite3.connect('data/pulse.db'); c.execute('PRAGMA wal_checkpoint(TRUNCATE)'); c.close()"
+          git config user.name "ai-pulse-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/pulse.db
+          git diff --cached --quiet || git commit -m "Daily news $(TZ=Asia/Kolkata date +%F)"
+          git push
+
+      # Free GitHub Pages needs a public repo. In a private repo the fetch above still runs
+      # and saves the database; the page is published once the repo is public.
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/configure-pages@v5
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publish:
+    needs: fetch
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

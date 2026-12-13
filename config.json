@@ -1,0 +1,82 @@
+{
+  "port": 8787,
+  "schedule": {
+    "fetch_time": "09:30",
+    "ready_by": "10:00",
+    "timezone": "Asia/Kolkata",
+    "utc_offset_fallback": "+05:30"
+  },
+  "retention_days": 120,
+
+  "rss_feeds": [
+    {"name": "TechCrunch AI",        "category": "ai_news", "url": "https://techcrunch.com/category/artificial-intelligence/feed/"},
+    {"name": "The Verge AI",         "category": "ai_news", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"},
+    {"name": "VentureBeat AI",       "category": "ai_news", "url": "https://venturebeat.com/category/ai/feed/"},
+    {"name": "MIT Technology Review","category": "ai_news", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"},
+    {"name": "Google News: AI",      "category": "ai_news", "url": "https://news.google.com/rss/search?q=artificial+intelligence+when:1d&hl=en-IN&gl=IN&ceid=IN:en", "limit": 20},
+    {"name": "OpenAI",               "category": "models",  "url": "https://openai.com/news/rss.xml", "limit": 8},
+    {"name": "Google AI Blog",       "category": "models",  "url": "https://blog.google/technology/ai/rss/", "limit": 8},
+    {"name": "Google DeepMind",      "category": "models",  "url": "https://deepmind.google/blog/rss.xml", "limit": 8},
+    {"name": "Hugging Face Blog",    "category": "models",  "url": "https://huggingface.co/blog/feed.xml", "limit": 8},
+    {"name": "NVIDIA Technical Blog","category": "models",  "url": "https://developer.nvidia.com/blog/feed", "limit": 6},
+    {"name": "arXiv cs.AI",          "category": "research","url": "https://rss.arxiv.org/rss/cs.AI", "limit": 12},
+    {"name": "arXiv cs.CL",          "category": "research","url": "https://rss.arxiv.org/rss/cs.CL", "limit": 8},
+    {"name": "The Verge Tech",       "category": "tech",    "url": "https://www.theverge.com/rss/tech/index.xml"},
+    {"name": "Ars Technica",         "category": "tech",    "url": "https://feeds.arstechnica.com/arstechnica/technology-lab"},
+    {"name": "Wired",                "category": "tech",    "url": "https://www.wired.com/feed/rss", "limit": 10},
+    {"name": "GitHub Blog",          "category": "tech",    "url": "https://github.blog/feed/", "limit": 6}
+  ],
+
+  "youtube_channels": [
+    {"name": "Two Minute Papers", "channel_id": "UCbfYPyITQ-7l4upoX8nvctg"},
+    {"name": "Yannic Kilcher",    "channel_id": "UCZHmQk67mSJgfCCTn7xBfew"},
+    {"name": "AI Explained",      "channel_id": "UCNJ1Ymd5yFuUPtn21xtRbbw"},
+    {"name": "Matthew Berman",    "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA"},
+    {"name": "Fireship",          "channel_id": "UCsBjURrPoezykLs9EqgamOA"},
+    {"name": "Andrej Karpathy",   "channel_id": "UCXUPKJO5MZQN11PqgIvyuvQ"}
+  ],
+
+  "github": {
+    "trending": true,
+    "per_query": 10,
+    "queries": [
+      {"label": "New AI repos this week",   "q": "created:>{d7} stars:>100 topic:llm"},
+      {"label": "New agent repos this week","q": "created:>{d7} stars:>80 topic:ai-agents"},
+      {"label": "Hot new repos this week",  "q": "created:>{d7} stars:>300"},
+      {"label": "Famous AI repos, active",  "q": "topic:machine-learning stars:>20000 pushed:>{d1}"},
+      {"label": "Famous LLM repos, active", "q": "topic:llm stars:>10000 pushed:>{d1}"}
+    ]
+  },
+
+  "huggingface": {"models": 20, "spaces": 8},
+
+  "hackernews": {
+    "min_points": 60,
+    "hours": 30,
+    "queries": ["AI", "LLM", "OpenAI", "Anthropic", "open source model"]
+  },
+
+  "reddit": {
+    "enabled": true,
+    "subreddits": [
+      {"name": "LocalLLaMA",       "category": "models"},
+      {"name": "MachineLearning",  "category": "research"},
+      {"name": "artificial",       "category": "ai_news"}
+    ]
+  },
+
+  "x": {
+    "per_query": 20,
+    "queries": [
+      "(from:OpenAI OR from:AnthropicAI OR from:GoogleDeepMind OR from:MetaAI OR from:huggingface OR from:MistralAI OR from:xai OR from:karpathy) -is:retweet -is:reply",
+      "(\"new model\" OR \"open source\" OR \"open-weights\" OR benchmark) (LLM OR AI) -is:retweet -is:reply lang:en has:links"
+    ]
+  },
+
+  "instagram": {
+    "api_version": "v21.0",
+    "per_source": 6,
+    "accounts": ["openai", "nvidia", "meta", "googledeepmind"],
+    "hashtags": ["artificialintelligence", "machinelearning", "generativeai"]
+  }
+}
