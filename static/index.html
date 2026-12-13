@@ -5,113 +5,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <title>AI Pulse</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%2367e8f9' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%2367e8f9'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23111'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23e11d2a' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%23ffd400'/></svg>">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AI Pulse">
-  <meta name="theme-color" content="#05070d">
+  <meta name="theme-color" content="#0a0a0b">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-180.png">
-  <link rel="stylesheet" href="app.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;800&family=Yellowtail&display=swap">
+  <link rel="stylesheet" href="jukebox.css">
 </head>
 <body>
-  <div class="bg" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><div class="halftone"></div></div>
+  <div class="backdrop" aria-hidden="true"><div class="glow"></div><div class="floor"></div></div>
 
-  <!-- Dynamic island: status + now-reading controls -->
-  <div class="island" id="island" role="status" aria-live="polite">
-    <div class="island-row">
-      <span class="island-dot" id="islandDot"></span>
-      <span class="island-text" id="islandText">Loading…</span>
-      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <!-- Home: the jukebox -->
+  <main class="stage" id="stage">
+    <div class="jukebox" id="jukebox">
+      <div class="jb-tube left" aria-hidden="true"></div>
+      <div class="jb-tube right" aria-hidden="true"></div>
+
+      <div class="jb-crown">
+        <div class="jb-neon" aria-hidden="true"></div>
+        <div class="jb-crest">
+          <div class="flames" data-flames="crest"></div>
+          <h1 class="jb-logo">AI Pulse</h1>
+          <p class="jb-sub">News jukebox</p>
+        </div>
+      </div>
+
+      <div class="jb-body">
+        <button class="jb-window" id="window" type="button" aria-label="Open the CD library">
+          <span class="jb-fan" id="fan"></span>
+          <span class="jb-window-cap" id="windowCap">Loading the library…</span>
+        </button>
+
+        <div class="jb-deck">
+          <button class="key" id="dayPrev" type="button" aria-label="Earlier day">&#9664;</button>
+          <div class="led" id="led" aria-live="polite">— — —</div>
+          <button class="key" id="dayNext" type="button" aria-label="Later day">&#9654;</button>
+          <button class="key wide red" id="playAll" type="button">Play all</button>
+        </div>
+
+        <div class="jb-marquee" aria-hidden="true"><span id="marquee">AI Pulse · your morning news, one disc at a time</span></div>
+
+        <div class="jb-grille" aria-hidden="true">
+          <div class="flames" data-flames="grille"></div>
+          <div class="lattice"></div>
+          <div class="emblem"><svg viewBox="0 0 40 40"><path d="M23 2 9 23h9l-3 15 16-23h-9l1-13Z"/></svg></div>
+        </div>
+      </div>
+      <div class="jb-base" aria-hidden="true"></div>
     </div>
-    <div class="island-controls" id="islandControls">
-      <button class="icon-btn" id="prevBtn" title="Previous" aria-label="Previous item"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
-      <button class="icon-btn" id="pauseBtn" title="Pause" aria-label="Pause or resume"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-      <button class="icon-btn" id="nextBtn" title="Next" aria-label="Next item"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
-      <button class="icon-btn" id="stopBtn" title="Stop" aria-label="Stop reading"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+    <p class="foot"><a href="classic.html">Classic view</a><span id="footStatus"></span></p>
+  </main>
+
+  <!-- The CD library (racks of 3 rows) -->
+  <section class="library" id="library" hidden aria-label="CD library">
+    <header class="lib-head">
+      <button class="pill" id="libClose" type="button">&#9664; Jukebox</button>
+      <div class="lib-title"><h2>Library</h2><span id="libMeta"></span></div>
+    </header>
+    <nav class="chips" id="chips" aria-label="Sections"></nav>
+    <div class="crate">
+      <div class="racks" id="racks" tabindex="0" aria-label="CD racks"></div>
     </div>
+    <footer class="lib-foot">
+      <button class="key" id="rackPrev" type="button" aria-label="Previous rack">&#9664;</button>
+      <span id="rackNo">Rack 1 of 1</span>
+      <button class="key" id="rackNext" type="button" aria-label="Next rack">&#9654;</button>
+    </footer>
+  </section>
+
+  <!-- One CD: case, disc, player -->
+  <section class="player" id="player" hidden aria-label="CD player">
+    <button class="pill close" id="playerClose" type="button" aria-label="Close">&#10005;</button>
+    <p class="pl-meta" id="plMeta"></p>
+    <div class="pl-stage" id="plStage">
+      <div class="disc" id="disc" aria-hidden="true"><div class="disc-face"><div class="disc-label" id="discLabel"></div></div></div>
+      <div class="case" id="case" role="button" tabindex="0" aria-label="Open the case and play">
+        <span class="case-cover" id="caseCover"></span>
+        <span class="lyrics" id="lyrics"></span>
+        <span class="case-shine" aria-hidden="true"></span>
+        <span class="case-hinge" aria-hidden="true"></span>
+      </div>
+      <p class="pl-hint" id="plHint">Tap the case to play</p>
+    </div>
+    <div class="pl-controls" id="plControls">
+      <div class="pl-row">
+        <button class="ctl small" id="btnSave" type="button" aria-label="Bookmark" aria-pressed="false">&#9734;</button>
+        <button class="ctl" id="btnPrev" type="button" aria-label="Previous news">&#9198;</button>
+        <button class="ctl big" id="btnPlay" type="button" aria-label="Pause">&#10074;&#10074;</button>
+        <button class="ctl" id="btnNext" type="button" aria-label="Next news">&#9197;</button>
+        <a class="ctl small" id="btnOpen" target="_blank" rel="noopener" aria-label="Open the original">&#8599;</a>
+      </div>
+      <button class="pill transcript" id="btnTranscript" type="button">Transcript</button>
+    </div>
+  </section>
+
+  <!-- Transcript paper -->
+  <section class="paper-wrap" id="paperWrap" hidden aria-label="Transcript">
+    <article class="paper" id="paper" tabindex="-1"></article>
+  </section>
+
+  <!-- Now playing bar -->
+  <div class="nowbar" id="nowbar" hidden>
+    <button class="nb-open" id="nbOpen" type="button"><span class="nb-disc"></span><span class="nb-text" id="nbText"></span></button>
+    <button class="ctl small" id="nbPlay" type="button" aria-label="Pause">&#10074;&#10074;</button>
+    <button class="ctl small" id="nbNext" type="button" aria-label="Next news">&#9197;</button>
   </div>
 
-  <div class="shell">
-    <aside class="rail glass" id="rail">
-      <div class="brand">
-        <span class="brand-mark"><i></i></span>
-        <div><b>AI Pulse</b><small id="brandDate"></small></div>
-      </div>
-      <nav class="nav" id="nav" aria-label="Sections"></nav>
-      <div class="rail-foot">
-        <label class="field">
-          <span>Digest day</span>
-          <select id="dateSelect"></select>
-        </label>
-        <button class="btn ghost" id="reportBtn">Source health</button>
-      </div>
-    </aside>
+  <div class="toast" id="toast" role="status" hidden></div>
 
-    <main class="main">
-      <header class="topbar">
-        <div class="search glass">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="search" type="search" placeholder="Search titles, sources, people…" autocomplete="off">
-          <kbd>/</kbd>
-        </div>
-        <button class="btn" id="refreshBtn" title="Fetch everything now"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span>Refresh</span></button>
-        <button class="btn" id="voiceBtn" title="Voice settings"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Voice</span></button>
-      </header>
-
-      <section class="hero glass beam" id="hero">
-        <canvas id="orb" width="220" height="220" aria-hidden="true"></canvas>
-        <div class="hero-body">
-          <p class="eyebrow" id="heroEyebrow">Morning briefing</p>
-          <h1 id="heroTitle">Your AI briefing</h1>
-          <p class="hero-sub" id="heroSub"></p>
-          <div class="hero-actions">
-            <button class="btn primary" id="playBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><span>Read it to me</span></button>
-            <span class="hint" id="heroHint"></span>
-          </div>
-        </div>
-        <div class="stats" id="stats"></div>
-      </section>
-
-      <section id="content" class="content" aria-live="polite"></section>
-      <div class="more-wrap"><button class="btn ghost" id="moreBtn" hidden>Load more</button></div>
-    </main>
-  </div>
-
-  <!-- floating dock (mobile) -->
-  <nav class="dock glass" id="dock" aria-label="Sections"></nav>
-
-  <!-- Voice settings -->
-  <dialog id="voiceDlg" class="sheet glass">
-    <form method="dialog">
-      <h3>Voice</h3>
-      <label class="field"><span>Voice</span><select id="voiceSelect"></select></label>
-      <label class="field"><span>Speed <b id="rateVal">1.0×</b></span><input id="rate" type="range" min="0.7" max="1.6" step="0.05" value="1"></label>
-      <label class="field"><span>Items per section when reading the briefing</span><input id="perSection" type="number" min="1" max="10" value="3"></label>
-      <label class="check"><input type="checkbox" id="readSummary" checked> Read each item's summary, not just its title</label>
-      <div class="sheet-actions"><button class="btn ghost" value="test" id="testVoice">Test voice</button><button class="btn primary" value="close">Done</button></div>
-    </form>
-  </dialog>
-
-  <!-- Source report -->
-  <dialog id="reportDlg" class="sheet glass wide">
-    <form method="dialog">
-      <h3>Source health</h3>
-      <p class="muted" id="reportMeta"></p>
-      <div id="reportBody" class="report"></div>
-      <div class="sheet-actions"><button class="btn primary" value="close">Close</button></div>
-    </form>
-  </dialog>
-
-  <!-- Video player -->
-  <dialog id="videoDlg" class="sheet glass video">
-    <form method="dialog">
-      <div class="video-frame" id="videoFrame"></div>
-      <div class="sheet-actions"><a class="btn ghost" id="videoOpen" target="_blank" rel="noopener">Open on site</a><button class="btn primary" value="close">Close</button></div>
-    </form>
-  </dialog>
-
-  <div class="toasts" id="toasts" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="jukebox.js"></script>
 </body>
 </html>

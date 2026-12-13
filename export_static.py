@@ -67,12 +67,15 @@ def build(out: Path):
         "counts": db.counts(),
     })
 
-    # switch the page into static mode
-    index = out / "index.html"
-    html = index.read_text(encoding="utf-8")
-    html = html.replace('<script src="app.js"></script>',
-                        '<script>window.PULSE_STATIC = true;</script>\n  <script src="static-api.js"></script>\n  <script src="app.js"></script>')
-    index.write_text(html, encoding="utf-8")
+    # switch every page into static mode (jukebox home and the classic view)
+    for name, script in (("index.html", "jukebox.js"), ("classic.html", "app.js")):
+        page = out / name
+        if not page.exists():
+            continue
+        html = page.read_text(encoding="utf-8")
+        tag = f'<script src="{script}"></script>'
+        html = html.replace(tag, '<script>window.PULSE_STATIC = true;</script>\n  <script src="static-api.js"></script>\n  ' + tag)
+        page.write_text(html, encoding="utf-8")
     (out / ".nojekyll").write_text("")
     print(f"Static site written to {out} ({len(dates)} days, {len(recent)} items)")
 

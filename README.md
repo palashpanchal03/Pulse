@@ -1,8 +1,8 @@
 # AI Pulse
 
 **Your morning AI briefing, ready by 10 AM IST.** AI Pulse collects AI news, new and trending models, famous and
-trending GitHub repos, research papers, tech news, videos, and posts from X and Instagram into one dark,
-JARVIS-style app. It reads the briefing aloud, keeps the source and video links for every item, and saves your
+trending GitHub repos, research papers, tech news, videos, and posts from X and Instagram into one app that
+looks like an old UK jukebox: black, red, yellow and white, with flame print. Every story is a CD. It reads the briefing aloud, keeps the source and video links for every item, and saves your
 bookmarks in a small SQLite file so nothing disappears when you close and reopen it.
 
 - **Plain Python 3.10+.** No `pip install`, no Node, no build step.
@@ -36,7 +36,19 @@ Optional: copy `.env.example` to `.env` and add keys (see "Sources" below). Rest
 
 ## What's in the app
 
-| Part | What it does |
+The app opens on the **jukebox**. The old card layout is still there as **Classic view** (link under the jukebox).
+
+| Jukebox part | What it does |
+|---|---|
+| **Jukebox front** | The day's date on the LED (◀ ▶ for earlier days), a scrolling marquee with the last and next fetch, and **Play all**, which plays the whole day from track 1. |
+| **CD window** | The fan of covers in the middle. Tap it to open the library. |
+| **Library** | Every story of the day as a square CD cover, standing in a crate in **racks of 3 rows**. Swipe, use ◀ ▶ or the arrow keys to move to the next rack. Chips filter by section, plus **Saved**. The number of covers per row fits your screen, phone or desktop. |
+| **CD case** | Tap a cover to see its case. Tap the case: the disc slides half out and spins, the story is read aloud, and the words run on the square cover with the current line in yellow. |
+| **Controls** | Play/pause, previous, next (it plays on to the next disc by itself), ☆ to save, ↗ to open the original. |
+| **Transcript** | Opens a paper page with the full story: source, author, time, score, summary, every source link and every video link. |
+| **Now playing bar** | Keeps playing while you browse the library, with play/pause and next. |
+
+| Classic view part | What it does |
 |---|---|
 | **Briefing** | Today's top items per section. **Read it to me** reads a spoken briefing: a greeting, then the top 3 items of each section (title, short summary, source). |
 | **Sections** | AI News · Models · GitHub Repos · Research · Tech · Videos · X & Instagram, each with every item for the chosen day. |
@@ -177,7 +189,7 @@ server.py          web server + JSON API + daily scheduler (--lan to open it fro
 collector.py       runs every fetcher, stores results (python collector.py = fetch now, --if-due = only if not done today)
 db.py              SQLite schema and queries
 fetchers/          rss.py (news, blogs, arXiv, YouTube) · github.py · huggingface.py · community.py (HN, Reddit) · social.py (X, Instagram)
-static/            index.html · app.css · app.js (the whole UI, no build) · static-api.js (online copy)
+static/            index.html · jukebox.css · jukebox.js (the jukebox, no build) · classic.html · app.css · app.js (Classic view) · static-api.js (online copy)
 export_static.py   builds the online copy (HTML + JSON) for GitHub Pages
 .github/workflows/daily.yml   the daily GitHub job for the online copy
 config.json        sources, schedule, retention
@@ -209,7 +221,13 @@ stay, and the briefing grouping. They need no network and no keys.
 
 ## UI design notes
 
-The look follows your JARVIS UI notes. Each idea is rebuilt in plain CSS/JS, so no third-party code or licence comes with it:
+**Jukebox (home).** An original jukebox drawn in CSS and SVG, inspired by classic arched and flame-print jukeboxes, with no
+brand logos. Black, red, yellow and white; flames are generated from each story's id, so every cover is different but
+stays the same each day. Fonts: Anton (headlines), Yellowtail (script), Courier Prime (transcript paper), Inter (text).
+Sizes are tied to the jukebox's own width (container query units), so it scales from a phone to a desktop screen;
+the library works out how many covers fit per row. Reduced-motion settings stop the spinning disc, the neon and the marquee.
+
+**Classic view.** The look follows your JARVIS UI notes. Each idea is rebuilt in plain CSS/JS, so no third-party code or licence comes with it:
 
 - **Liquid glass panels**: blur, saturation and inner highlights, after the kube.io and LogRocket liquid glass articles (the simple, cross-browser version, not the Chromium-only SVG displacement).
 - **Dynamic island** at the top (Cult UI / Skiper UI idea): shows fetch status, and grows into the now-reading player with a live sound wave.
