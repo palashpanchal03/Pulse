@@ -22,7 +22,12 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # A plain clone instead of actions/checkout: this repo uses SHA-256 commit ids,
+      # which actions/checkout can't fetch yet. git clone picks the right format by itself.
+      - name: Get the code
+        env:
+          TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
       - uses: actions/setup-python@v5
         with:
